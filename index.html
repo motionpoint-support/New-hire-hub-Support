@@ -329,6 +329,7 @@ function saveProg(){ try { localStorage.setItem(KEY, JSON.stringify(prog)); } ca
 const VIEWS = [
   { group:'start', feat:1, id:'day', title:'A Day in Support', eyebrow:'Daily rhythm', icon:'sun', c:'sun', desc:'Teams and Omni-Channel status, your queue, lunch, customer calls and wrapping up your shift.' },
   { group:'start', id:'setup', title:'Setup Checklist', eyebrow:'Week one', icon:'check', c:'good', desc:'Every tool to install and sign in to, and who to contact when something is missing.' },
+  { group:'start', id:'working-et', title:'Working on ET', eyebrow:'Time zones', icon:'clock', c:'brand', desc:'ET is your work time: set up your Mac, Outlook and Teams, your shift cheat sheet, and the March daylight saving change.' },
   { group:'start', id:'first-90', title:'Your First 90 Days', eyebrow:'Your path', icon:'map', c:'brand', desc:'A learning path in four stages, with a tracker to check off as you go.' },
   { group:'start', feat:1, id:'omni', title:'Your Omni-Channel Status', eyebrow:'In Salesforce', icon:'clock', c:'good', desc:'When to be Available - Case, Busy, On Break or Offline, how it decides which cases reach you, and why it matters for your KPIs and the team.' },
   { group:'learn', feat:1, id:'guide', title:'Support Guide', eyebrow:'Learn this first', icon:'book', c:'brand', desc:'Case statuses, the three priorities and their SLAs, and the golden rule every case follows.' },
@@ -933,6 +934,28 @@ ${item('contact-compass','Compass for MotionPoint tools',`<div class="card"><h3>
 ${item('contact-hardware','Hardware issues',`<div class="card"><h3>Your laptop and hardware</h3><p>Contact your <b style="color:var(--ink)">staffing partner's IT contact</b>. Keep Tier II or the Director of Customer Support informed, and post in Customer Support Internal if you have to restart or step away.</p></div>`)}
 </div></section>`;
 };
+
+R['working-et'] = () => `
+${item('et-rule','ET is your work time',note('info','info','<b>ET (US Eastern Time) is your work time.</b> Your shift, meetings, the on-call schedule, customer callbacks, PTO and holidays all run on ET. Manila time is for your personal life.'))}
+<section class="sec"><h2>1. The one rule</h2><div class="grid2">
+${item('et-now','Until March 13, 2027: Manila is 13 hours ahead',`<div class="card"><span class="pill c-brand">Now &rarr; Sat, March 13, 2027</span><h3 style="margin-top:8px">Manila is 13 hours ahead</h3><p>9:00 AM ET is 10:00 PM in Manila.</p></div>`)}
+${item('et-dst','From March 14, 2027: Manila is 12 hours ahead',`<div class="card"><span class="pill c-good">From Sun, March 14, 2027</span><h3 style="margin-top:8px">Manila is 12 hours ahead</h3><p>The US moves its clocks 1 hour forward. The Philippines doesn&rsquo;t change, so your shift starts 1 hour earlier on your Manila clock.</p></div>`)}
+</div></section>
+<section class="sec"><h2>2. Set up your Mac, once</h2>${item('et-setup','Set up your Mac, Outlook, Teams and phone',`<div class="card"><ol class="steps">
+<li><span><b style="color:var(--ink)">Mac clock on ET:</b> Apple menu &rsaquo; System Settings &rsaquo; General &rsaquo; Date &amp; Time. Turn off <b style="color:var(--ink)">Set time zone automatically</b>, then set Closest city to <b style="color:var(--ink)">New York - U.S.A.</b></span></li>
+<li><span><b style="color:var(--ink)">Manila as a world clock:</b> Clock app &rsaquo; World Clock &rsaquo; + &rsaquo; Manila. Optional: add the World Clock widget to your desktop.</span></li>
+<li><span><b style="color:var(--ink)">New Outlook:</b> Outlook &rsaquo; Settings &rsaquo; Calendar &rsaquo; Work schedule &rsaquo; Time zones. Turn on Time zone 2, pick the UTC+08:00 zone, label it Manila.</span></li>
+<li><span><b style="color:var(--ink)">Legacy Outlook:</b> Outlook &rsaquo; Settings &rsaquo; Calendar. Check Show a second time zone, pick the UTC+08:00 zone, label it Manila.</span></li>
+<li><span><b style="color:var(--ink)">Teams:</b> follows your Mac. Under &hellip; &rsaquo; Settings &rsaquo; General, keep Follow OS settings on.</span></li>
+<li><span><b style="color:var(--ink)">Phone:</b> Clock &rsaquo; World Clock &rsaquo; + &rsaquo; New York. Keep the phone itself on Manila time.</span></li></ol></div>`)}
+${item('et-locked','Mac time zone locked',note('','bulb','<b>Locked,</b> or it asks for a password you don&rsquo;t have? Ask your IT contact to set your Mac to New York.'))}</section>
+<section class="sec"><h2>3. Your shift cheat sheet</h2><div class="tbl sx" id="et-shifts" data-title="Shift cheat sheet: ET and Manila"><table><thead><tr><th>Your shift (ET)</th><th>Manila time now</th><th>Manila from March 14, 2027</th></tr></thead><tbody>
+<tr><td><b>7:00 AM &ndash; 4:00 PM</b></td><td>8:00 PM &ndash; 5:00 AM</td><td>7:00 PM &ndash; 4:00 AM</td></tr>
+<tr><td><b>8:00 AM &ndash; 5:00 PM</b></td><td>9:00 PM &ndash; 6:00 AM</td><td>8:00 PM &ndash; 5:00 AM</td></tr>
+<tr><td><b>10:00 AM &ndash; 7:00 PM</b></td><td>11:00 PM &ndash; 8:00 AM</td><td>10:00 PM &ndash; 7:00 AM</td></tr></tbody></table></div>
+${item('et-date','Use the ET date',note('warn','alert','<b>Watch the date.</b> A Monday shift in ET starts Monday night and ends Tuesday morning in Manila. <b>PTO requests and holidays always go by the ET date.</b>'))}</section>
+<section class="sec"><h2>4. Team habits</h2>${item('et-habits','Team habits for time zones',`<div class="card"><ul class="clean"><li>Always write <b style="color:var(--ink)">ET</b> after any time in messages, cases and schedules, for example &ldquo;10:00 AM ET.&rdquo;</li><li>Add the date when it&rsquo;s not today: &ldquo;Tue, Dec 15, 10:00 AM ET.&rdquo;</li><li>Unsure? Check the ET clock, not your phone&rsquo;s local time.</li><li>Still unsure? Ask Tier II.</li></ul></div>`)}
+<p class="intro">Watch the video: <a href="https://motionpoint-support.github.io/Working-on-ET/" target="_blank" rel="noopener">Working on ET</a>.</p></section>`;
 
 R['first-90'] = () => {
   const total = modules.reduce((a,m)=>a+m.items.length,0);
